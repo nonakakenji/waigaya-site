@@ -4,9 +4,16 @@
 
 export const GTM = "GTM-P6D9DCST", GA4 = "G-LH7EEZMVNW", PIXEL = "1296465352381188";
 
+// インスタ・Facebookのアプリ内ブラウザ（iPhone）の受け口（2026-10-31）：アプリ側が、ページに無い関数
+//   _AutofillCallbackHandler（入力の自動補完）・_pcmBridgeCallbackHandler（広告の計測）を外から呼ぶため、
+//   「Can't find variable: …」の JavaScript エラーが出て Clarity に数えられていた（ページのコードの誤りではない）。
+//   中身の無い受け口を先に置いて、エラーにならないようにする。もうあれば触らない
+export const IAB_GUARD = "<script>(function(w){['_AutofillCallbackHandler','_pcmBridgeCallbackHandler'].forEach(function(k){if(typeof w[k]!=='function')w[k]=function(){};});})(window);</script>";
+
 // head に入れる計測：旧サイトと同じ3つ（GTM・GA4直・Metaピクセル）。旧サイトの貼り方をそのまま使う
 // （GTMの中はClarityだけで、GA4はここの直貼り1本。2026-10-10 に二重計測でないことを確かめた）
 export const HEAD_TRACKING = [
+  IAB_GUARD,
   "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','" + GTM + "');</script>",
   '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA4 + '"></script>',
   "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" + GA4 + "');</script>",
