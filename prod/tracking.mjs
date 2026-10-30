@@ -44,6 +44,12 @@ export const LINE_ROUTES = { manga_A: "", manga_D: "", hp_ad: "", manga_direct: 
 //   「Open LINE」の白いページでもう1回押させる。その白いページのボタンと同じ line:// へ直接飛ばす。LINEが開かなければ（入っていない・
 //   「開きますか」で止めた）2.5秒後に元の lin.ee へ進む（今までと同じ道）。ts は lin.ee が line.me に付けるもの（Managerの経路の印）
 //   lin.ee の後ろ → line:// の対応。新しい経路のURLを足したら、ここにも1行足す（curl -sI でその lin.ee の行き先を見て ts を写す）
+// LINEアプリを開く前に GA4 を送り切る（2026-10-31）：gtag は押下のイベントを手元に約5秒ためてからまとめて送る。ふつうのリンクは
+//   ページを離れる（pagehide）ときにすぐ送るが、上の道は preventDefault して line:// でアプリへ移るのでページを離れず、ためたまま
+//   LINEが開いていた（ヘッドレスで iPhone のインスタを真似て押すと、押してから2.7秒のあいだ g/collect が1本も出ない。10/22 以降、
+//   漫画ページの訪問の8割を占める iPhone から LINE 押下が GA4 にほぼ入っていない原因）。line_click を積んだ直後に pagehide を
+//   自分で1回知らせて今すぐ送らせ（押して約20msで出ることを確かめた）、0.3秒後に line:// へ進む（今までは0.15秒後）
+//   event_callback は送る前に呼ばれるので待ち合わせには使えない（試して確かめた）
 export const LINE_APP = { "wCG7OfR": "line://ti/p/@144uhrtx?ts=04281753&oat_content=url", "upx7cmu": "line://ti/p/@144uhrtx?oat_content=url&ts=05241839" };
 export const LINE_JS = "<script>(function(){var R=" + JSON.stringify(LINE_ROUTES) + ",APP=" + JSON.stringify(LINE_APP) + ";var via='',uc='';"
   + "try{var q=new URLSearchParams(location.search);if((q.get('utm_source')||'').toLowerCase()==='meta'){sessionStorage.setItem('wg_via','meta');sessionStorage.setItem('wg_uc',q.get('utm_content')||'');}if(sessionStorage.getItem('wg_via')==='meta'){via='meta';uc=sessionStorage.getItem('wg_uc')||'';}}catch(e){var q2=new URLSearchParams(location.search);if((q2.get('utm_source')||'').toLowerCase()==='meta'){via='meta';uc=q2.get('utm_content')||'';}}"
@@ -51,9 +57,10 @@ export const LINE_JS = "<script>(function(){var R=" + JSON.stringify(LINE_ROUTES
   + "if(to)document.querySelectorAll('a[href*=\"" + LINE_DEFAULT + "\"]').forEach(function(a){a.href=/^https?:/.test(to)?to:a.href.replace('" + LINE_DEFAULT + "',to);});"
   + "var ua=navigator.userAgent||'',iosApp=/iPhone|iPad|iPod/.test(ua)&&/Instagram|FBAN|FBAV/.test(ua);"
   + "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var isLine=/lin\\.ee|line\\.me/.test(a.href),isForm=/docs\\.google\\.com\\/forms|forms\\.gle/.test(a.href);if(!isLine&&!isForm)return;var t=(a.textContent||'').replace(/\\s+/g,'').slice(0,30);"
+  + "var m=isLine&&iosApp&&a.href.match(/lin\\.ee\\/([A-Za-z0-9]+)/),app=m&&APP[m[1]],go=null;if(app){e.preventDefault();var back=a.href;go=function(){location.href=app;setTimeout(function(){if(document.visibilityState==='visible')location.href=back;},2500);};}"
   + "if(isLine){var sec=a.closest('section,header,nav,footer');var place=sec?(sec.id||sec.className||sec.tagName).toString().split(' ')[0]:'';var p={link_url:a.href,link_text:t,place:place,transport_type:'beacon'};if(via)p.via=via;if(window.gtag){gtag('event','line_click_cv',p);var ls=document.querySelectorAll('a[href*=\"lin.ee\"],a[href*=\"line.me\"]'),bi=Array.prototype.indexOf.call(ls,a)+1;gtag('event','line_click',{click_page:location.pathname,click_button:(place||'link')+'-'+bi,link_text:t,link_url:a.href,ad_content:uc||'(none)',via:via||'(none)',transport_type:'beacon'});}if(window.fbq)fbq('track','Contact',via?{content_name:t,content_category:via}:{content_name:t});}"
   + "if(window.fbq)fbq('track','Lead',{content_name:t,content_category:(isLine?'line':'form')+(via?'_'+via:'')});"
-  + "var m=isLine&&iosApp&&a.href.match(/lin\\.ee\\/([A-Za-z0-9]+)/),app=m&&APP[m[1]];if(app){e.preventDefault();var back=a.href;setTimeout(function(){location.href=app;},150);setTimeout(function(){if(document.visibilityState==='visible')location.href=back;},2650);}},true);})();</script>";
+  + "if(go){try{window.dispatchEvent(new Event('pagehide'));}catch(x){}setTimeout(go,300);}},true);})();</script>";
 
 export const NOSCRIPT = '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' + GTM + '" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=' + PIXEL + '&ev=PageView&noscript=1" alt=""></noscript>';
 
