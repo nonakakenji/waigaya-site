@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>わいが舎の漫画「この部屋に来て、8年。」｜シェアハウス わいが舎</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* わいが舎の漫画・出社版（30前後向け・広告の案Eと同じ絵）。/manga/ と同じ作り。白×黒・ゴシック・差し色1色。HPの昼の色に合わせる */
+:root{--bg:#FFFFFF;--ink:#2F2F2F;--sub:#6B655D;--accent:#7A6450;--line:#E4DDD2;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.9;letter-spacing:.02em}
+a{color:var(--accent)}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.hd{border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.hd-home{color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.12em;font-size:15px}
+.hd-back{font-size:13px;text-decoration:none}
+.intro{padding:28px 0 20px}
+h1{font-size:22px;line-height:1.5;font-weight:700;letter-spacing:.04em;margin:0 0 6px}
+.note{color:var(--sub);font-size:13px;margin:0}
+.pages{display:flex;flex-direction:column;gap:14px}
+.page{margin:0;scroll-margin-top:12px}
+.page img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.page figcaption{font-size:12px;color:var(--sub);text-align:right;margin-top:2px}
+.cta{margin:28px 0;padding:24px 18px;border:1px solid var(--line);border-top:3px solid var(--accent);text-align:center}
+.cta h2{font-size:18px;line-height:1.6;margin:0 0 6px}
+.cta p{margin:0 0 14px;font-size:14px}
+.cta-end{margin-top:16px;padding-top:20px}
+.ib{display:inline-block}
+.fact{font-size:13px;color:var(--sub);margin:12px 0 0 !important}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:14px 20px;border-radius:6px;
+  background:var(--accent);color:#FFFFFF;font-weight:700;font-size:16px;text-decoration:none;letter-spacing:.04em}
+.how{font-size:13px;color:var(--sub);margin:10px 0 0 !important}
+/* LINEボタンの上の「押す理由」：友だち追加のあいさつで届く特典2つ（2026-10-22。LINEボタンが日本の人で1日0〜1回だったため） */
+.gift{font-size:14px;font-weight:700;line-height:1.7;margin:0 0 10px !important}
+.gift b{color:var(--accent)}
+/* 読み終わったら画面の下に出すボタン（10枚目が見えたら出す。最後の囲みが見えている間はかぶるので隠す） */
+.fix{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
+.fix.on{transform:none}
+.fix .wrap{padding:0}
+.fix .gift{font-size:12px;margin:0 0 6px !important;text-align:center}
+.fix .btn{min-height:48px;padding:10px 16px}
+body.fix-on{padding-bottom:110px}
+.more{text-align:center;font-size:14px;margin:0 0 40px}
+.ft{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12px;color:var(--sub);text-align:center}
+.ft a{color:var(--sub)}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="hd-home" href="/">シェアハウス わいが舎</a>
+    <a class="hd-back" href="/">ホームページへ</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="intro">
+      <h1>この部屋に来て、8年。</h1>
+      <p class="note">毎日会社に通う、ひとり暮らし8年目の上野さん・30歳が、わいが舎を見に行くまでの漫画です（物語はフィクションです）。</p>
+    </div>
+
+    <div class="pages">
+      <figure class="page" id="p1"><img src="../img/y01.jpg" width="1080" height="1350" alt="漫画 1ページ目：この部屋に来て、8年。契約の案内が届いた。" fetchpriority="high"><figcaption>1 / 10</figcaption></figure>
+      <figure class="page" id="p2"><img src="../img/y02.jpg" width="1080" height="1350" alt="漫画 2ページ目" loading="lazy" decoding="async"><figcaption>2 / 10</figcaption></figure>
+      <figure class="page" id="p3"><img src="../img/y03.jpg" width="1080" height="1350" alt="漫画 3ページ目" loading="lazy" decoding="async"><figcaption>3 / 10</figcaption></figure>
+      <figure class="page" id="p4"><img src="../img/y04.jpg" width="1080" height="1350" alt="漫画 4ページ目" loading="lazy" decoding="async"><figcaption>4 / 10</figcaption></figure>
+      <figure class="page" id="p5"><img src="../img/y05.jpg" width="1080" height="1350" alt="漫画 5ページ目" loading="lazy" decoding="async"><figcaption>5 / 10</figcaption></figure>
+    </div>
+
+    <section class="cta" id="mid">
+      <h2>まずは、LINEで気軽に。</h2>
+      <p class="gift"><span class="ib">友だち追加ですぐ届く：</span><span class="ib"><b>暮らし方タイプ診断</b>と</span><span class="ib"><b>小さな整理帳</b>（無料）</span></p>
+      <a class="btn" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener">LINEで受け取る（無料）</a>
+      <p class="how"><span class="ib">内覧（30分）の申し込みも、</span><span class="ib">LINEのメニュー「内覧申し込み」からどうぞ！</span></p>
+    </section>
+
+    <div class="pages">
+      <figure class="page" id="p6"><img src="../img/y06.jpg" width="1080" height="1350" alt="漫画 6ページ目" loading="lazy" decoding="async"><figcaption>6 / 10</figcaption></figure>
+      <figure class="page" id="p7"><img src="../img/y07.jpg" width="1080" height="1350" alt="漫画 7ページ目" loading="lazy" decoding="async"><figcaption>7 / 10</figcaption></figure>
+      <figure class="page" id="p8"><img src="../img/y08.jpg" width="1080" height="1350" alt="漫画 8ページ目" loading="lazy" decoding="async"><figcaption>8 / 10</figcaption></figure>
+      <figure class="page" id="p9"><img src="../img/y09.jpg" width="1080" height="1350" alt="漫画 9ページ目" loading="lazy" decoding="async"><figcaption>9 / 10</figcaption></figure>
+      <figure class="page" id="p10"><img src="../img/y10.jpg" width="1080" height="1350" alt="漫画 10ページ目：まずは、内覧へどうぞ。" loading="lazy" decoding="async"><figcaption>10 / 10</figcaption></figure>
+    </div>
+
+    <!-- 最後の囲み：10枚目の絵の見出し・表・ボタンと言葉を重ねない。絵のボタンは押せないので、押せるボタンと漫画に無いことだけ（2026-10-21 健ちゃん） -->
+    <section class="cta cta-end" id="end" aria-label="内覧の申し込み">
+      <p class="gift"><span class="ib">友だち追加ですぐ届く：</span><span class="ib"><b>暮らし方タイプ診断</b>と</span><span class="ib"><b>小さな整理帳</b>（無料）</span></p>
+      <a class="btn" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener">LINEで受け取る（無料）</a>
+      <p class="fact"><span class="ib">共用リビングにソファ・家電あり／</span><span class="ib">香里園駅から歩いて13分</span></p>
+      <p class="how"><span class="ib">内覧（30分）の申し込みも、</span><span class="ib">LINEのメニュー「内覧申し込み」からどうぞ！</span></p>
+    </section>
+
+    <p class="more"><a href="/manga/">もう1本の漫画（森さんの話）を読む</a><br><a href="/">わいが舎のホームページを見る</a></p>
+  </div>
+</main>
+
+<section class="fix" id="fix" aria-label="LINEで受け取る">
+  <div class="wrap">
+    <p class="gift">友だち追加ですぐ届く：<b>タイプ診断</b>と<b>小さな整理帳</b>（無料）</p>
+    <a class="btn" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener">LINEで受け取る（無料）</a>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">シェアハウス わいが舎（大阪府枚方市）<br><a href="/privacy/">プライバシーポリシー</a></div>
+</footer>
+<script>
+// どのページまで読んだか（GA4 の manga_office_read。/manga/ の manga_read と混ぜない。1ページにつき1回だけ送る）
+(function(){if(!('IntersectionObserver' in window))return;var sent={};var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var n=Number(e.target.id.slice(1));if(sent[n])return;sent[n]=1;io.unobserve(e.target);if(window.gtag)gtag('event','manga_office_read',{panel:n});});},{threshold:0.5});document.querySelectorAll('.page').forEach(function(f){io.observe(f);});})();
+// 読み終わり（10枚目が半分見えた）で画面下にLINEボタンを出す。最後の囲み #end が見えている間は隠す
+(function(){var fx=document.getElementById('fix'),p10=document.getElementById('p10'),end=document.getElementById('end');if(!fx||!p10||!end||!('IntersectionObserver' in window))return;var done=false,endIn=false;
+function show(){var on=done&&!endIn;fx.classList.toggle('on',on);document.body.classList.toggle('fix-on',done);}
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){done=true;show();}});},{threshold:0.5}).observe(p10);
+new IntersectionObserver(function(es){es.forEach(function(e){endIn=e.isIntersecting;show();});},{threshold:0.2}).observe(end);})();
+</script>
+</body>
+</html>

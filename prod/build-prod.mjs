@@ -178,7 +178,7 @@ for (const d of OLD_PAGES) {
   if (!/<meta name="viewport"[^>]*>/.test(mg)) { console.error("manga: viewport が無い"); process.exit(1); }
   mg = mg.replace(/(<meta name="viewport"[^>]*>)/, "$1\n" + MG_TAGS);
   mg = addBodyTracking(mg, "hp/manga/index.html");
-  const imgs = fs.readdirSync(path.join(MG, "img")).filter(f => /^p\d{2}(-thumb)?\.jpg$/.test(f)); // p01-thumb＝HPの最初の画面の入口用の小さい絵
+  const imgs = fs.readdirSync(path.join(MG, "img")).filter(f => /^[py]\d{2}(-thumb)?\.jpg$/.test(f)); // p01-thumb＝HPの最初の画面の入口用の小さい絵・y＝出社版（2026-12-08）
   const mf = [];
   if (/noindex|プレビュー|試作|\{\{|許可待ち|確認中|data:,|waigaya-site-preview|workers\.dev/i.test(mg)) mf.push("止める言葉が入っている");
   for (const k of [GTM, GA4, PIXEL, "line_click_cv", 'rel="canonical"', "og:image", 'name="description"']) if (!mg.includes(k)) mf.push(k + " が無い");
@@ -191,6 +191,36 @@ for (const d of OLD_PAGES) {
   fs.mkdirSync(path.join(OUT, "manga", "img"), { recursive: true });
   fs.writeFileSync(path.join(OUT, "manga", "index.html"), mg);
   for (const f of imgs) fs.copyFileSync(path.join(MG, "img", f), path.join(OUT, "manga", "img", f));
+
+  // ---- 出社版（/manga/office/）：30前後・毎日会社に通う人の漫画。広告の案Eと同じ絵。絵は manga/img/y01〜y10（2026-12-08 健ちゃん「ホームページからも漫画読めるようにして」） ----
+  const OF_DESC = "毎日会社に通う、ひとり暮らし8年目の上野さん・30歳が、わいが舎を見に行くまでの漫画です（物語はフィクションです）。枚方・香里園のシェアハウス わいが舎。";
+  let of = fs.readFileSync(path.join(MG, "office", "index.html"), "utf8");
+  const OF_TAGS = [
+    '<meta name="description" content="' + esc(OF_DESC) + '">',
+    '<link rel="canonical" href="' + SITE + '/manga/office/">',
+    '<link rel="icon" type="image/png" href="' + FAVICON + '">',
+    '<meta property="og:type" content="article">',
+    '<meta property="og:site_name" content="シェアハウス わいが舎">',
+    '<meta property="og:title" content="わいが舎の漫画「この部屋に来て、8年。」｜シェアハウス わいが舎">',
+    '<meta property="og:description" content="' + esc(OF_DESC) + '">',
+    '<meta property="og:url" content="' + SITE + '/manga/office/">',
+    '<meta property="og:image" content="' + ogUrl + '">',
+    ...HEAD_TRACKING,
+  ].join("\n");
+  if (!/<meta name="viewport"[^>]*>/.test(of)) { console.error("manga/office: viewport が無い"); process.exit(1); }
+  of = of.replace(/(<meta name="viewport"[^>]*>)/, "$1\n" + OF_TAGS);
+  of = addBodyTracking(of, "hp/manga/office/index.html");
+  const off = [];
+  if (/noindex|プレビュー|試作|\{\{|許可待ち|確認中|data:,|waigaya-site-preview|workers\.dev/i.test(of)) off.push("止める言葉が入っている");
+  for (const k of [GTM, GA4, PIXEL, "line_click_cv", 'rel="canonical"', "og:image", 'name="description"']) if (!of.includes(k)) off.push(k + " が無い");
+  for (let i = 1; i <= 10; i++) {
+    const f = "y" + String(i).padStart(2, "0") + ".jpg";
+    if (!imgs.includes(f)) off.push("img/" + f + " が無い");
+    if (!of.includes('id="p' + i + '"') || !of.includes('src="../img/' + f + '"')) off.push("#p" + i + " が無い");
+  }
+  if (off.length) { console.error("manga/office の検査で止めた:\n- " + off.join("\n- ")); process.exit(1); }
+  fs.mkdirSync(path.join(OUT, "manga", "office"), { recursive: true });
+  fs.writeFileSync(path.join(OUT, "manga", "office", "index.html"), of);
 }
 
 // ---- sitemap：トップだけにする（旧ページは canonical がトップなので載せない。/thanks はSTUDIOの名残） ----
