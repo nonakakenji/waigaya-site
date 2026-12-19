@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開催レポート：AIエージェントに仕事を任せよう会（12月19日）｜シェアハウスわいが舎</title>
+<meta name="description" content="2026年12月19日（土）、シェアハウスわいが舎で2回目の「AIエージェントに仕事を任せよう会」をひらきました。配った文を Claude Code に貼るだけで、エージェントが名前・自分のこと・記録の置き場・GitHub とのつなぎまで案内する初期設定に変えました。次回は2027年1月24日（日）です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/event/ai-shigoto-2026-12-report/style.css?v=3">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="hand" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<main>
+
+  <!-- 開催レポート（2026-12-19 作成）。中身は当日の録音の文字起こし（健ちゃんから 12/19）とスライドから。
+       参加者の名前・お仕事は出さない。写真は健ちゃんから 12/19（IMG_1724・1725・1726・1730）、位置情報は消してある -->
+  <header class="fv">
+    <p class="fv-k"><span class="ib">わいが舎の会 ─</span> <span class="ib">開催レポート（2回目）</span></p>
+    <h1 class="fv-h"><span class="ib">設定も、</span><span class="ib"><span class="mk">AIといっしょに。</span></span></h1>
+    <p class="hero-lead" style="text-align:left;max-width:none">2026年12月19日（土）13:00から、わいが舎のリビングで2回目の「AIエージェントに仕事を任せよう会」をひらきました。<br>今回は、いちばんのつまずきどころの<strong>初期設定そのものを、エージェントに案内してもらう</strong>やり方に変えてみました。</p>
+  </header>
+
+  <div class="wrap">
+
+    <figure class="venue">
+      <img src="/event/ai-shigoto-2026-12-report/img/group.jpg" alt="会の終わりに、ダイニングテーブルを囲んだ参加者と健ちゃんで撮った記念写真" width="1600" height="1200">
+      <figcaption>おわりに、みんなで記念写真</figcaption>
+    </figure>
+
+    <section>
+      <h2><span class="en">ABOUT</span><span class="jp"><span class="mk">どんな会だったか</span></span></h2>
+      <p>はじめての方も、2回目の方も。AIをもう仕事で使いこなしている方もいれば、「エージェントって何？」という方もいて、スキルの差はばらばらでした。</p>
+      <p>だから毎回5名まで。<strong>手元を見ながら、会話しながら進める</strong>少人数の会にしています。</p>
+      <p class="note">教えたのは、わいが舎オーナーの健ちゃん。ふだんから、わいが舎の仕事をAIに任せて回しています。</p>
+    </section>
+
+    <section>
+      <h2><span class="en">TIMETABLE</span><span class="jp"><span class="mk">当日の流れ</span></span></h2>
+      <table class="time">
+        <tr><td class="t">13:00</td><td>ひとりずつ、お仕事と、いまAIをどう使っているか</td></tr>
+        <tr><td class="t">13:25</td><td>デモ。健ちゃんのエージェントに仕事を頼んで、待たずに話を進める</td></tr>
+        <tr><td class="t">13:30</td><td>健ちゃんのふだんの使い方と、質問の時間</td></tr>
+        <tr><td class="t">13:55</td><td>いっしょに設定。LINEで配った文を、自分の Claude Code に貼る</td></tr>
+        <tr><td class="t">15:10</td><td>GitHub とつなぐと何ができるか。参加者の「AIオフィス」を見せてもらう</td></tr>
+        <tr><td class="t">15:20</td><td>ひとことずつ、記念写真</td></tr>
+      </table>
+      <p class="note">設定は人によって進み方がちがうので、予定の15時を少し過ぎて終わりました。</p>
+    </section>
+
+    <section>
+      <h2><span class="en">LEARN 1</span><span class="jp"><span class="mk">1つ頼んだら、いくつも同時に</span></span></h2>
+      <p>最初はデモから。健ちゃんのエージェントは、指示を受ける<b>司令塔</b>が、ほかのAIに「あなたは企画書」「あなたはスライド」と仕事を振って、同時に動かします。</p>
+      <p>話をしているあいだに、<strong>勉強会の企画書・スライド・すぐ使えるプロンプト集・アンケート</strong>が、指示1つでできあがっていました。</p>
+      <p class="lead"><span class="mk">チャットは1つ聞いて1つ返る。エージェントは、任せたら最後までやる。</span></p>
+    </section>
+
+    <section>
+      <h2><span class="en">LEARN 2</span><span class="jp"><span class="mk">健ちゃんのふだんの使い方</span></span></h2>
+      <ul class="magic">
+        <li>イベントのホームページを、<b>スマホから一言</b>で作る</li>
+        <li>4つあるメールアドレスを全部つないで、届いたら<b>返事の下書き</b>まで。送るボタンは自分で押す</li>
+        <li>企画書や進み具合の報告は、文書ではなく<b>見やすいページ</b>で作る</li>
+        <li>会議の録音から、図の入った<b>議事録のページ</b>ができる</li>
+        <li>頼んでいない時間にも。毎朝のニュースの要約、内覧の申し込みのお知らせ</li>
+        <li>オンライン講座の出席と宿題を集めて、気になる子の保護者へまとめて連絡</li>
+      </ul>
+      <p>任せ方は「昭和の部長」スタイル。AIが「これやっとこうか」と出してくる案に、<strong>人がOKを出して、仕上がりを見てから送る</strong>。全部をAI任せにすると自分の頭に何も残らないので、そこは人が持っています。</p>
+    </section>
+
+    <section>
+      <h2><span class="en">Q&amp;A</span><span class="jp"><span class="mk">出てきた質問から</span></span></h2>
+      <div class="two">
+        <div>
+          <h3>お店のサイトも作れる？</h3>
+          <p>作れます。気をつけたいのは、お客さんの個人情報をどこで受けるか。申し込みはフォームと表計算に集めて鍵をかけ、見られる人を絞っておく。自前のページの中には持たない、が基本です。</p>
+        </div>
+        <div>
+          <h3>料金はどれくらい？</h3>
+          <p>Claude の Pro プラン（月3,000円ほど）で、はじめは十分。たくさん動かすようになったら、上のプランを考えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="en">LEARN 3</span><span class="jp"><span class="mk">設定も、エージェントに案内してもらう</span></span></h2>
+      <p>前回は、スライドを見ながら画面を1つずつ進めました。今回は、健ちゃんが用意した文を<b>LINEで配って、自分の Claude Code に貼るだけ</b>にしました。</p>
+      <figure class="venue">
+        <img src="/event/ai-shigoto-2026-12-report/img/slide-prompt.jpg" style="border:1px solid #E2E2E2" alt="当日のスライド「LINEに送った文を、そのまま貼る」。エージェントへの最初の指示文とコピーのボタン" width="1600" height="900" loading="lazy">
+        <figcaption>当日のスライドから。この文をLINEで配って、それぞれが貼りました</figcaption>
+      </figure>
+      <ol class="steps">
+        <li data-k="1">記録の置き場を作る<small>自分の指示書と、覚えたこと・手順・やったことをしまう場所</small></li>
+        <li data-k="2">エージェントに名前をつける<small>案を3つ出してもらって選ぶ</small></li>
+        <li data-k="3">自分のことを1問ずつ答える<small>呼び方・仕事・任せたいことなど。言われなくても記録していくルールもここで</small></li>
+        <li data-k="4">GitHub とつなぐ<small>登録の画面もエージェントが開いて、次に押すところを案内してくれる</small></li>
+        <li data-k="5">確かめる<small>名前を聞いて、自分でつけた名前で答えたら完成</small></li>
+      </ol>
+      <figure class="venue">
+        <img src="/event/ai-shigoto-2026-12-report/img/github.jpg" alt="参加者のノートパソコン。左にエージェントの案内、右に GitHub の登録画面が開いている" width="1600" height="1200" loading="lazy">
+        <figcaption>左にエージェントの案内、右に GitHub の登録画面</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2><span class="en">LEARN 4</span><span class="jp"><span class="mk">GitHub とつなぐと、スマホで続きができる</span></span></h2>
+      <p>ChatGPT は話したことを勝手に覚えてくれますが、エージェントは、自分のことを書いた指示書と記録を<b>パソコンの中に置いて</b>、毎回それを読んで動きます。</p>
+      <p>その置き場を GitHub（ネット上の保管庫）とつないでおくと、<strong>パソコンを閉じても、スマホから同じエージェントで続きができます。</strong>移動中に音声で頼む、もできるようになります。最初の設定は少し手間ですが、使うほど自分の財産になっていきます。</p>
+      <figure class="venue">
+        <img src="/event/ai-shigoto-2026-12-report/img/table-wide.jpg" alt="ダイニングテーブルで、参加者がそれぞれのノートパソコンで設定を進めているようす" width="1600" height="1200" loading="lazy">
+        <figcaption>それぞれのペースで、設定を進めます</figcaption>
+      </figure>
+      <p>最後は、参加者のおひとりが作っている「AIオフィス」を画面で見せてもらいました。役割ごとのAIにキャラクターの見た目をつけて、仕事の進み具合や確かめてほしいことが一目でわかるようにしたもの。<b>同じエージェントでも、使い方は人それぞれ</b>です。</p>
+    </section>
+
+    <section>
+      <h2><span class="en">VOICE</span><span class="jp"><span class="mk">参加したみなさんの声</span></span></h2>
+      <p class="note">会の最後のひとことから、短くまとめています。</p>
+      <ul class="voices">
+        <li>自分のエージェントができたら、テンションが上がりそう。モチベーションが上がりました。</li>
+        <li>家ではなかなか時間が取れなかったので、今日時間を取れてよかったです。やりたかったことがまた出てきたので、引き続き使っていきます。</li>
+        <li>いちばん分かっていない方でしたが、今日は初期設定まで。ゆくゆくは、こんなことができたらと思っています。勉強になりました。</li>
+      </ul>
+    </section>
+
+    <figure class="host">
+      <img src="/event/ai-shigoto-2026-12-report/img/kenzo.jpg" alt="教えたのは、わいが舎の健ちゃん" loading="lazy">
+      <figcaption><b>健ちゃん（野中健次）</b><br>わいが舎オーナー。わいが舎の仕事を、ふだんからAIに任せて回しています。</figcaption>
+    </figure>
+
+    <section>
+      <h2><span class="en">NEXT</span><span class="jp"><span class="mk">次回は1月24日（日）</span></span></h2>
+      <div class="next">
+        <p class="next-k">3回目 ─ AIエージェントに仕事を任せよう会</p>
+        <p class="next-h"><span class="ib">自分専用の</span><span class="ib">AIエージェントを、</span><br><span class="ib">作って、</span><span class="ib">名前をつけて、</span><span class="ib">任せる。</span></p>
+        <p style="text-align:left">メインは、はじめての方の初期設定です。今回と同じく、エージェントに案内してもらいながら、自分専用のエージェントを作るところまで進めます。</p>
+        <p style="text-align:left">これまでに来てくださった方も歓迎です。設定の続きや、自分の仕事での使い方を、いっしょに深めていきましょう。</p>
+        <dl class="info">
+          <dt>日時</dt><dd>2027年1月24日（日）13:00〜15:00</dd>
+          <dt>場所</dt><dd>シェアハウスわいが舎（枚方市）</dd>
+          <dt>定員</dt><dd>5名（先着順）</dd>
+          <dt>参加費</dt><dd>1,000円（当日・現金でお支払い）</dd>
+          <dt>持ちもの</dt><dd>ノートパソコン／Claude の有料プランのアカウント／スマホ<br><span class="note">GitHub のアカウントは当日いっしょに作れます</span></dd>
+        </dl>
+        <p><a class="btn btn-fill" href="/event/ai-shigoto-2027-01/">くわしく見て、申し込む <span aria-hidden="true">→</span></a></p>
+        <p class="note">申し込みは、わいが舎のLINEからです。</p>
+      </div>
+    </section>
+
+    <p class="note" style="text-align:center"><a href="/event/ai-shigoto-2026-11-report/">11月21日（1回目）のようすを見る</a></p>
+
+  </div>
+
+  <footer class="ft">
+    <p><a href="/">シェアハウスわいが舎</a></p>
+  </footer>
+
+</main>
+</body>
+</html>
