@@ -113,8 +113,11 @@ body.fix-on{padding-bottom:110px}
   <div class="wrap">シェアハウス わいが舎（大阪府枚方市）<br><a href="/privacy/">プライバシーポリシー</a></div>
 </footer>
 <script>
+// 流入時のUTMと匿名visit_idを残す（本番では tracking.mjs も同じキーを使う）
+(function(){try{var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){var v=q.get(k);if(v)sessionStorage.setItem('wg_'+k,v);});if(!sessionStorage.getItem('wg_visit_id'))sessionStorage.setItem('wg_visit_id',(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('v-'+Date.now().toString(36)));}catch(e){}})();
+function wgVisit(){try{return{utm_content:sessionStorage.getItem('wg_utm_content')||'(none)',visit_id:sessionStorage.getItem('wg_visit_id')||'(none)'};}catch(e){return{utm_content:'(none)',visit_id:'(none)'};}}
 // どのページまで読んだか（GA4 の manga_read。1ページにつき1回だけ送る）
-(function(){if(!('IntersectionObserver' in window))return;var sent={};var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var n=Number(e.target.id.slice(1));if(sent[n])return;sent[n]=1;io.unobserve(e.target);if(window.gtag)gtag('event','manga_read',{panel:n});});},{threshold:0.5});document.querySelectorAll('.page').forEach(function(f){io.observe(f);});})();
+(function(){if(!('IntersectionObserver' in window))return;var sent={};var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var n=Number(e.target.id.slice(1));if(sent[n])return;sent[n]=1;io.unobserve(e.target);if(window.gtag){var v=wgVisit();gtag('event','manga_read',{panel:n});gtag('event','panel_registered',{panel:n,panel_registered:true,manga_page:location.pathname,utm_content:v.utm_content,visit_id:v.visit_id});}});},{threshold:0.5});document.querySelectorAll('.page').forEach(function(f){io.observe(f);});})();
 // 読み終わり（10枚目が半分見えた）で画面下にLINEボタンを出す。最後の囲み #end が見えている間は隠す
 (function(){var fx=document.getElementById('fix'),p10=document.getElementById('p10'),end=document.getElementById('end');if(!fx||!p10||!end||!('IntersectionObserver' in window))return;var done=false,endIn=false;
 function show(){var on=done&&!endIn;fx.classList.toggle('on',on);document.body.classList.toggle('fix-on',done);}
