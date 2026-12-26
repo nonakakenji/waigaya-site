@@ -89,6 +89,11 @@ must(/<link rel="icon" href="data:,">/, '<link rel="icon" type="image/png" href=
 must(/わいが舎 作り直し プレビュー/, "わいが舎 トップページ", "CSSの見出しコメント");
 must(/\s*<span class="perm">[^<]*<\/span>/, '\n  <p class="ft-links"><a href="/privacy/">プライバシーポリシー</a></p>', "フッターの試作表記");
 must(/<\/style>/, ".ft .ft-links{margin:18px 0 0;font-size:12px}.ft .ft-links a{color:inherit;opacity:.75}\n</style>", "フッターのリンクの見た目");
+// 未確定ゲートとプレビュー専用の計測は本番に出さない（オーナー確認前の「決定月家賃無料」を誤って公開しない）
+html = html.replace(/<([a-z0-9]+)([^>]*\sdata-preview-gate="[^"]+"[^>]*)>[\s\S]*?<\/\1>/gi, "");
+html = html.replace(/<span class="owner-check"[^>]*>[\s\S]*?<\/span>/g, "");
+html = html.replace(/\sdata-owner-check="[^"]*"/g, "");
+html = html.replace(/<script data-preview-tracking>[\s\S]*?<\/script>\n?/, "");
 
 const HEAD_TAGS = [
   '<meta name="description" content="' + esc(DESC) + '">',
@@ -121,6 +126,10 @@ if (/data:,/.test(html)) fail.push("favicon が空のまま");
 for (const k of [GTM, GA4, PIXEL, "line_click_cv", 'rel="canonical"', "og:image", 'name="description"']) if (!html.includes(k)) fail.push(k + " が無い");
 if ((html.match(/href="https:\/\/lin\.ee\//g) || []).length < 5) fail.push("lin.ee のリンクが少なすぎる（プレビューは9か所）");
 if (/waigaya-site-preview|workers\.dev/.test(html)) fail.push("プレビューのURLが入っている");
+if (/data-preview-gate|data-preview-tracking|class="owner-check"|未確定ゲート/.test(html)) fail.push("プレビュー専用の未確定ゲートが残っている");
+if (/その月の家賃はいただきません/.test(html)) fail.push("決定月家賃無料の注記が残っている（オーナー確認前は本番非表示）");
+if (/20,000円のみ|20,000円だけ/.test(html)) fail.push("「20,000円のみ／だけ」の誤認表記が残っている");
+if (!/敷金・礼金なし（退去時クリーニング代20,000円を別途お預かり）/.test(html)) fail.push("敷金・礼金なしの正式表記が無い");
 if (fail.length) { console.error("本番用の検査で止めた:\n- " + fail.join("\n- ")); process.exit(1); }
 
 fs.writeFileSync(path.join(OUT, "index.html"), html);

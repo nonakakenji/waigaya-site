@@ -157,15 +157,39 @@ ul,ol{list-style:none}
 .fv h1{font-family:var(--sans);font-weight:700;font-size:28px;line-height:1.5;letter-spacing:.04em}
 @media (min-width:760px){.fv h1{font-size:40px}}
 .fv-sub{margin-top:14px;font-size:15px;color:var(--sub)}
-/* 漫画ページへの入口（2026-10-21 健ちゃん）：最初の画面のキャッチの下に小さく。10秒で帰る人にも見えるように */
-/* FVのLINEボタンの上の「押す理由」（2026-10-22）：友だち追加のあいさつで届く特典2つ */
-.fv-gift{margin:24px 0 0;font-size:13px;font-weight:700;line-height:1.7;color:var(--ink)}
-.fv-text .fv-gift + .btns{margin-top:10px}
-.fv-gift b{color:var(--accent)}
-.fv-manga{display:flex;width:fit-content;align-items:center;gap:12px;margin-top:16px;color:var(--ink);text-decoration:none}
+.fv-bridge{font-family:var(--serif);font-size:14px;letter-spacing:.08em;color:var(--accent);margin-bottom:12px}
+.fv-facts{margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fv-facts li{padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.75}
+.fv-facts li:last-child{border-bottom:none}
+.fv-facts b{font-weight:700}
+.fv-flow{margin-top:24px}
+.fv-flow-h{font-weight:700;font-size:15px;letter-spacing:.04em}
+.fv-flow ol{margin-top:10px;counter-reset:fvf;display:grid;gap:8px}
+.fv-flow li{counter-increment:fvf;display:grid;grid-template-columns:1.7em 1fr;gap:8px;font-size:14px;line-height:1.7}
+.fv-flow li::before{content:counter(fvf);font-family:var(--serif);color:var(--accent);font-weight:700}
+.fv-text .fv-flow + .btns{margin-top:24px}
+.fv-reassure{margin-top:12px;font-size:13px;color:var(--sub);line-height:1.85}
+.fv-reassure b{color:var(--accent);font-weight:700}
+.fv-manga-block{margin-top:22px}
+.fv-manga-lead{font-size:13px;color:var(--sub);margin-bottom:4px}
+/* 漫画ページへの入口（2026-10-21 健ちゃん）：主CTAの下の補助リンクへ移した */
+.fv-manga{display:flex;width:fit-content;align-items:center;gap:12px;margin-top:12px;color:var(--ink);text-decoration:none}
 .fv-manga img{flex:none;width:40px;height:50px;object-fit:cover;border:1px solid var(--line)}
 .fv-manga + script + .fv-manga{margin-top:10px} /* 2本目（出社版・2026-12-08）は1本目のすぐ下 */
 .fv-manga span{font-size:14px;font-weight:700;letter-spacing:.04em;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.owner-check,.preview-gate-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--accent);
+  border:1px solid var(--accent);border-radius:3px;padding:1px 6px;margin-left:6px;line-height:1.6;vertical-align:middle}
+.preview-gate{margin-top:12px;padding:12px 14px;border:1px dashed var(--accent);background:rgba(122,100,80,.06)}
+.preview-gate .preview-gate-label{margin:0 0 8px}
+.preview-gate .fv-flow-note,.preview-gate .note{font-size:13px;color:var(--ink);line-height:1.8}
+.preview-gate .note{margin-top:6px;color:var(--sub)}
+.tone-night .preview-gate{border-color:var(--night-accent);background:rgba(236,185,118,.08)}
+.tone-night .preview-gate-label,.tone-night .owner-check{color:var(--night-accent);border-color:var(--night-accent)}
+.tone-night .preview-gate .note,.tone-night .preview-gate .switch-note{color:var(--night-sub)}
+.not-for{margin:0 0 36px;padding:18px 18px 16px;border:1px solid var(--line)}
+.not-for h2{font-family:var(--sans);font-weight:700;font-size:18px;line-height:1.55;letter-spacing:.04em;margin-bottom:12px}
+.not-for li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.dinner-aside{margin-top:28px}
 .fv-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:32px 0 32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .fv-nums div{padding:16px 4px;text-align:center}
 .fv-nums div + div{border-left:1px solid var(--line)}
@@ -410,7 +434,7 @@ ul,ol{list-style:none}
 .dock.show{transform:none}
 .dock.is-night{background:rgba(23,20,17,.92);border-top-color:var(--night-line)}
 .dock.hide{transform:translateY(110%)}
-.dock a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:6px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.04em}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 10px;border-radius:6px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.03em;line-height:1.35;text-align:center}
 .dock svg{width:16px;height:16px}
 .dock .d-main{background:#453A2E;color:#fff}
 .dock .d-sub{border:1px solid var(--day-accent);color:var(--day-ink)}
@@ -546,7 +570,7 @@ ul,ol{list-style:none}
 
 <header class="hd" id="hd">
   <a class="hd-logo" href="#top" aria-label="シェアハウス わいが舎"><svg class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg></a>
-  <a class="hd-line" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>友だち追加</a>
+  <a class="hd-line" data-cta="hd-line" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>友だち追加</a>
 </header>
 
 <main id="top">
@@ -557,40 +581,59 @@ ul,ol{list-style:none}
     {{ph slot="01-01" pos="50% 30%" eager="1"}}
   </div>
   <div class="fv-text inner">
+    <p class="fv-bridge">漫画の続きは、実際のリビングで。</p>
     <h1>リビングの広さは、<br>心の余裕になる。</h1>
-    <p class="fv-sub">心に余裕があると、人との時間が楽しくなる。<br>人との時間が楽しいと、人生は豊かになる。<br>だから、人が集まりたくなる家で暮らしたい。</p>
-    <a class="fv-manga" id="manga-entry" href="/manga/"><img src="/manga/img/p01-thumb.jpg" width="160" height="200" alt="" decoding="async"><span>漫画で読む、わいが舎の暮らし（3分）</span></a>
-    <script>document.getElementById('manga-entry').addEventListener('click',function(){if(window.gtag)gtag('event','manga_entry_click',{place:'fv',transport_type:'beacon'});});</script>
-    <a class="fv-manga" id="manga-entry-office" href="/manga/office/"><img src="/manga/img/y01-thumb.jpg" width="160" height="200" alt="" decoding="async"><span>もう1本：毎日会社に通う人の漫画（3分）</span></a>
-    <script>document.getElementById('manga-entry-office').addEventListener('click',function(){if(window.gtag)gtag('event','manga_office_entry_click',{place:'fv',transport_type:'beacon'});});</script>
-    <p class="fv-gift"><span class="ib">LINEの友だち追加ですぐ届く：</span><span class="ib"><b>暮らし方タイプ診断</b>と<b>小さな整理帳</b>（無料）</span></p>
+    <p class="fv-sub">40畳のリビングと、鍵つき10畳（16.5㎡）の個室が6室。<br>オーナー家族（健ちゃん・あんちゃん）と暮らす、大阪・枚方のシェアハウス専用設計の家です。<span class="owner-check" data-owner-check="built-year">築4年※ 要オーナー確認</span></p>
+
+    <ul class="fv-facts" aria-label="基本条件">
+      <li><b>月79,000円</b>（家賃67,000円＋共益費12,000円／13歳未満は共益費6,000円）</li>
+      <li>電気・ガス・水道・ネット・共用消耗品込み<span class="owner-check" data-owner-check="utilities">※要オーナー確認</span>／無料洗濯機3台</li>
+      <li>敷金・礼金なし（退去時クリーニング代20,000円を別途お預かり）</li>
+      <li>京阪 香里園駅・光善寺駅から徒歩13分／駐車場なし／0歳〜子ども同伴OK</li>
+    </ul>
+
+    <div class="fv-flow" aria-label="入居までの流れ">
+      <p class="fv-flow-h">いきなり決めなくて大丈夫です</p>
+      <ol>
+        <li>内覧（30分）</li>
+        <li>健ちゃん・あんちゃんと食事</li>
+        <li>体験入居（1週間）</li>
+        <li>双方がよければ決定</li>
+      </ol>
+      <div class="preview-gate" data-preview-gate="free-month-terms" role="note">
+        <p class="preview-gate-label">未確定ゲート：決定月の家賃（オーナー確認前・本番ビルドでは出しません）</p>
+        <p class="fv-flow-note">住むと決めたら、その月の家賃はいただきません。</p>
+        <p class="note">共益費の扱い・適用条件・期限は、オーナー確認後に近接表示します。体験入居（1週間）の費用も未確定のため、「無料」とは書いていません。</p>
+      </div>
+    </div>
+
     <div class="btns row">
-      <a class="btn btn-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで友だち追加</a>
+      <a class="btn btn-main" data-cta="fv-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで内覧・体験入居の空き日を聞く</a>
     </div>
-    <a class="fv-scroll" href="#dinner">晩ごはんの日までスクロール<svg aria-hidden="true"><use href="#i-down"/></svg></a>
-    <!-- 次の集まり（イベントページへの入口）。会の日が過ぎたら data-until で自動で消える。全部消えたら見出しごと消える -->
-    <div class="fv-next" data-next>
-      <p class="fv-next-h">次の集まり<span>申し込み受付中</span></p>
-      <a href="/event/bbq-2026-10/" data-until="2026-10-25"><span class="fv-next-d">10/25<small>日</small></span><span class="fv-next-t"><span class="ib">わいが舎の</span><span class="ib">バーベキュー</span></span></a>
-      <a href="/event/ai-shigoto-2026-11/" data-until="2026-11-21"><span class="fv-next-d">11/21<small>土</small></span><span class="fv-next-t"><span class="ib">AIエージェントに</span><span class="ib">仕事を任せよう会</span></span><span class="full-tag">満員御礼</span></a>
-      <a href="/event/miso-2026-11/" data-until="2026-11-29"><span class="fv-next-d">11/29<small>日</small></span><span class="fv-next-t">味噌をつくる会</span></a>
-      <a href="/event/ai-shigoto-2026-12/" data-until="2026-12-19"><span class="fv-next-d">12/19<small>土</small></span><span class="fv-next-t"><span class="ib">AIエージェントに</span><span class="ib">仕事を任せよう会</span></span></a>
-      <a href="/event/takibi-2027-01/" data-until="2027-01-16"><span class="fv-next-d">1/16<small>土</small></span><span class="fv-next-t">焚き火の会</span></a>
-      <a href="/event/ai-shigoto-2027-01/" data-until="2027-01-24"><span class="fv-next-d">1/24<small>日</small></span><span class="fv-next-t"><span class="ib">AIエージェントに</span><span class="ib">仕事を任せよう会</span></span></a>
-      <a href="/event/tetsugaku-2027-02/" data-until="2027-02-07"><span class="fv-next-d">2/7<small>日</small></span><span class="fv-next-t">哲学カフェ</span></a>
-    </div>
-    <!-- NEWS（開催レポートなどのお知らせ）。data-until の日を過ぎたら自動で消える。全部消えたら見出しごと消える（2026-11-24 健ちゃん「NEWSみたいな感じに」） -->
-    <!-- 2026-11-24 健ちゃん「次の集まりとNEWSの区別がわかりにくい」→ NEWSは色のついた箱に入れ、日付のかわりに「レポート」の札をつけた -->
-    <div class="fv-next fv-news" data-next>
-      <p class="fv-next-h">NEWS<span>お知らせ</span></p>
-      <a href="/event/ai-shigoto-2026-12-report/" data-until="2027-01-31"><span class="fv-news-tag">レポート</span><span class="fv-next-t"><span class="ib">任せよう会（12/19）の</span><span class="ib">ようすをまとめました</span></span></a>
-      <a href="/event/ai-shigoto-2026-11-report/" data-until="2026-12-31"><span class="fv-news-tag">レポート</span><span class="fv-next-t"><span class="ib">任せよう会（11/21）の</span><span class="ib">ようすをまとめました</span></span></a>
+    <p class="fv-reassure">返信しているのは、オーナーの<b>あんちゃん</b>です。質問や空き日の確認だけでもOK。友だち追加後、トーク画面下のメニュー「内覧申し込み」から予約できます（合わなければ断って大丈夫です）。</p>
+
+    <div class="fv-manga-block">
+      <p class="fv-manga-lead">まだ読んでいない方へ</p>
+      <a class="fv-manga" id="manga-entry" href="/manga/"><img src="/manga/img/p01-thumb.jpg" width="160" height="200" alt="" decoding="async"><span>漫画で読む、わいが舎の暮らし（3分）</span></a>
+      <script>document.getElementById('manga-entry').addEventListener('click',function(){if(window.gtag)gtag('event','manga_entry_click',{place:'fv',transport_type:'beacon'});});</script>
+      <a class="fv-manga" id="manga-entry-office" href="/manga/office/"><img src="/manga/img/y01-thumb.jpg" width="160" height="200" alt="" decoding="async"><span>毎日会社に通う人の漫画（3分）</span></a>
+      <script>document.getElementById('manga-entry-office').addEventListener('click',function(){if(window.gtag)gtag('event','manga_office_entry_click',{place:'fv',transport_type:'beacon'});});</script>
     </div>
   </div>
 </section>
 
 <!-- ========== 2 部屋と庭の写真【昼】（説明は4の写真の下へ・2026-09-29 健ちゃん「説明よりまず写真」） ========== -->
 <section class="sec tone-day" data-tone="day" id="s2" style="padding-top:24px">
+  <div class="inner">
+    <aside class="not-for" aria-labelledby="not-for-h">
+      <h2 id="not-for-h">向かない方</h2>
+      <ul>
+        <li>家賃の安さを最優先したい方</li>
+        <li>駐車場が必要な方</li>
+        <li>人の気配が苦手な方</li>
+      </ul>
+    </aside>
+  </div>
   <div class="wide mt-l">
     <div class="grid c3">
       {{ph slot="02-01" r="4/3" cap="1"}}
@@ -629,7 +672,7 @@ ul,ol{list-style:none}
     </ul>
     <blockquote class="voice mt-l"><span class="vq">「みんな忙しくて、逆に“誰もいない時間”もある。でも、その距離感がちょうどいい。」</span><cite>高山泰樹さん（たいじゅさん）</cite><a class="note-link" href="https://note.com/wake_wake/n/n1f64b8f5b834" target="_blank" rel="noopener">インタビュー全文を読む<svg aria-hidden="true"><use href="#i-ext"/></svg><span class="vh">（noteの記事が別のタブで開きます）</span></a></blockquote>
     <div class="cta">
-      <a class="btn btn-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで友だち追加</a>
+      <a class="btn btn-main" data-cta="s3-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで内覧・体験入居の空き日を聞く</a>
       <p class="cta-note">ちょうどいい距離感の暮らし、気になったらまず友だち追加から。<b>暮らし方タイプ診断</b>もすぐ届きます（無料）。</p>
     </div>
   </div>
@@ -769,7 +812,7 @@ ul,ol{list-style:none}
       <p>毎年秋に、1〜2週間帰ってくる人がいます。</p>
     </div>
     <div class="cta">
-      <a class="btn btn-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで友だち追加</a>
+      <a class="btn btn-main" data-cta="record-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで内覧・体験入居の空き日を聞く</a>
       <p class="cta-note">こんなふうに、ゆるくつながれる家です。気になったらまず友だち追加で、暮らしの話を聞いてみてください。</p>
     </div>
   </div>
@@ -792,9 +835,27 @@ ul,ol{list-style:none}
       <p>参加費はかかりません。一品だけ持ってきてください！</p>
       <p>住人だけの月もあります。よかったらどうぞ。</p>
       <div class="cta">
-        <a class="btn btn-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで友だち追加</a>
+        <a class="btn btn-main" data-cta="dinner-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで友だち追加</a>
         <p class="cta-note">晩ごはんの日（毎月第1月曜19時）は予約制です。<b>友だち追加のあと、トーク画面のメニュー「晩ごはんに参加」</b>から申し込めます。</p>
       </div>
+    </div>
+    <!-- 次の集まり・NEWS は FV からここへ移した。冒頭3スクロールの行動をLINEに集中させる -->
+    <div class="dinner-aside">
+    <div class="fv-next" data-next>
+      <p class="fv-next-h">次の集まり<span>申し込み受付中</span></p>
+      <a href="/event/bbq-2026-10/" data-until="2026-10-25"><span class="fv-next-d">10/25<small>日</small></span><span class="fv-next-t"><span class="ib">わいが舎の</span><span class="ib">バーベキュー</span></span></a>
+      <a href="/event/ai-shigoto-2026-11/" data-until="2026-11-21"><span class="fv-next-d">11/21<small>土</small></span><span class="fv-next-t"><span class="ib">AIエージェントに</span><span class="ib">仕事を任せよう会</span></span><span class="full-tag">満員御礼</span></a>
+      <a href="/event/miso-2026-11/" data-until="2026-11-29"><span class="fv-next-d">11/29<small>日</small></span><span class="fv-next-t">味噌をつくる会</span></a>
+      <a href="/event/ai-shigoto-2026-12/" data-until="2026-12-19"><span class="fv-next-d">12/19<small>土</small></span><span class="fv-next-t"><span class="ib">AIエージェントに</span><span class="ib">仕事を任せよう会</span></span></a>
+      <a href="/event/takibi-2027-01/" data-until="2027-01-16"><span class="fv-next-d">1/16<small>土</small></span><span class="fv-next-t">焚き火の会</span></a>
+      <a href="/event/ai-shigoto-2027-01/" data-until="2027-01-24"><span class="fv-next-d">1/24<small>日</small></span><span class="fv-next-t"><span class="ib">AIエージェントに</span><span class="ib">仕事を任せよう会</span></span></a>
+      <a href="/event/tetsugaku-2027-02/" data-until="2027-02-07"><span class="fv-next-d">2/7<small>日</small></span><span class="fv-next-t">哲学カフェ</span></a>
+    </div>
+    <div class="fv-next fv-news" data-next>
+      <p class="fv-next-h">NEWS<span>お知らせ</span></p>
+      <a href="/event/ai-shigoto-2026-12-report/" data-until="2027-01-31"><span class="fv-news-tag">レポート</span><span class="fv-next-t"><span class="ib">任せよう会（12/19）の</span><span class="ib">ようすをまとめました</span></span></a>
+      <a href="/event/ai-shigoto-2026-11-report/" data-until="2026-12-31"><span class="fv-news-tag">レポート</span><span class="fv-next-t"><span class="ib">任せよう会（11/21）の</span><span class="ib">ようすをまとめました</span></span></a>
+    </div>
     </div>
     <div class="events mt-m">
       <p class="events-lead">晩ごはんのほかにも、リビングで集まりをひらいています。</p>
@@ -850,15 +911,14 @@ ul,ol{list-style:none}
     </div>
     <div class="mt-m">
       <p class="lead">共益費に、電気・ガス・水道・インターネット・共用部の消耗品が入っています。</p>
-      <p class="lead">敷金・礼金はありません。共用リビングにはソファや家電がそろっています。</p>
-      <p class="lead">入居のときにお預かりするのは、退去時のクリーニング代20,000円だけです。</p>
+      <p class="lead">敷金・礼金なし（退去時クリーニング代20,000円を別途お預かり）。共用リビングにはソファや家電がそろっています。</p>
       <p class="lead">洗濯機は3台。使うのにお金はかかりません。</p>
     </div>
     <div class="weak mt-m">
       <span class="v">香里園駅・光善寺駅から、歩いて13分。駅近ではありません。</span>
     </div>
     <div class="cta">
-      <a class="btn btn-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで友だち追加</a>
+      <a class="btn btn-main" data-cta="space-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで内覧・体験入居の空き日を聞く</a>
       <p class="cta-note">安さで選ぶ家ではありません。この暮らしに価値を感じたら、まず友だち追加で。内覧や体験入居の相談も、LINEから。</p>
     </div>
   </div>
@@ -890,7 +950,11 @@ ul,ol{list-style:none}
       <li><span>体験入居（1週間）</span></li>
       <li><span>2人がよければ、決まり</span></li>
     </ol>
-    <p class="note mt-s">体験入居のあと、住むと決めたら、その月の家賃はいただきません。</p>
+    <p class="note mt-s">体験入居のあと、双方がよければ入居を決められます。</p>
+    <div class="preview-gate" data-preview-gate="free-month-terms" role="note">
+      <p class="preview-gate-label">未確定ゲート：決定月の家賃（オーナー確認前・本番ビルドでは出しません）</p>
+      <p class="note">体験入居のあと、住むと決めたら、その月の家賃はいただきません。共益費の扱い・適用条件・期限はオーナー確認後に近接表示します。</p>
+    </div>
 
     <h3 class="h3 mt-l">設備</h3>
     <table class="table">
@@ -991,7 +1055,7 @@ ul,ol{list-style:none}
     <div class="mt-m">{{ph slot="08-01" r="3/2" pos="50% 60%"}}</div>
 
     <div class="cta">
-      <a class="btn btn-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで友だち追加</a>
+      <a class="btn btn-main" data-cta="guide-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで内覧・体験入居の空き日を聞く</a>
       <p class="cta-note">内覧（30分）・体験入居（1週間）のお申し込みや、気になることの相談は、<b>友だち追加のあと、トーク画面のメニュー「内覧申し込み」</b>から。晩ごはんの日の予約も、同じメニューでできます。</p>
     </div>
   </div>
@@ -1006,9 +1070,13 @@ ul,ol{list-style:none}
   <div class="switch-text inner">
     <p class="switch-copy">今の暮らしに不満はない。<span class="l2"><span class="ib">でも、このままで</span><span class="ib">いいのかなとも思う。</span></span><span class="l2 glow"><span class="ib">1年後も、同じ部屋で、</span><span class="ib">同じ毎日？</span></span></p>
     <p class="switch-after">まずは、内覧にどうぞ。</p>
-    <p class="switch-note">体験入居（1週間）もできます。住むと決めたら、その月の家賃はいただきません。</p>
+    <p class="switch-note">体験入居（1週間）もできます。</p>
+    <div class="preview-gate" data-preview-gate="free-month-terms" role="note">
+      <p class="preview-gate-label">未確定ゲート：決定月の家賃（オーナー確認前・本番ビルドでは出しません）</p>
+      <p class="switch-note">住むと決めたら、その月の家賃はいただきません。</p>
+    </div>
     <div class="switch-act" id="contact">
-      <a class="btn btn-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで友だち追加</a>
+      <a class="btn btn-main" data-cta="switch-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで内覧・体験入居の空き日を聞く</a>
       <p class="an-line">LINEに答えているのは、あんちゃんです。<br>わからないことは、気軽に聞いてください。<br><span class="ib">内覧と晩ごはんは、</span><span class="ib">友だち追加のあと、</span><span class="ib">トーク画面の下のメニューの</span><span class="ib">「内覧申し込み」</span><span class="ib">「晩ごはんに参加」から</span><span class="ib">申し込めます！</span></p>
     </div>
   </div>
@@ -1025,7 +1093,7 @@ ul,ol{list-style:none}
 </footer>
 
 <nav class="dock" id="dock" aria-label="問い合わせ">
-  <a class="d-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで友だち追加</a>
+  <a class="d-main" data-cta="dock-main" href="https://lin.ee/wCG7OfR" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで内覧・体験入居の空き日を聞く</a>
 </nav>
 
 <script>
@@ -1068,6 +1136,65 @@ ul,ol{list-style:none}
   function dockState(){dock.classList.toggle('show',fvOut&&!inSwitch);}
   new IntersectionObserver(function(es){fvOut=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;dockState();},{threshold:0}).observe(fv.querySelector('.btns'));
   new IntersectionObserver(function(es){inSwitch=es[0].isIntersecting;dockState();},{threshold:0}).observe(document.getElementById('contact'));
+})();
+</script>
+<script data-preview-tracking>
+// プレビュー用の計測。本番ビルドでは外し、prod/tracking.mjs の同じ処理に任せる
+(function(){
+  var KEYS=['utm_source','utm_medium','utm_campaign','utm_content'];
+  function rid(){
+    try{ if(window.crypto&&crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
+    return 'v-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+  }
+  function storeVisit(){
+    var q=new URLSearchParams(location.search), i, k, v;
+    try{
+      for(i=0;i<KEYS.length;i++){
+        k=KEYS[i]; v=q.get(k);
+        if(v) sessionStorage.setItem('wg_'+k, v);
+      }
+      if(!sessionStorage.getItem('wg_visit_id')) sessionStorage.setItem('wg_visit_id', rid());
+    }catch(e){}
+  }
+  function getStored(k){
+    try{ return sessionStorage.getItem(k)||''; }catch(e){ return ''; }
+  }
+  function fillForms(){
+    var uc=getStored('wg_utm_content')||'(none)';
+    var vid=getStored('wg_visit_id')||'(none)';
+    document.querySelectorAll('a[href*="docs.google.com/forms"],a[href*="forms.gle"]').forEach(function(a){
+      try{
+        var u=new URL(a.href, location.href);
+        u.searchParams.set('utm_content', uc);
+        u.searchParams.set('visit_id', vid);
+        a.href=u.toString();
+      }catch(e){}
+    });
+  }
+  storeVisit();
+  fillForms();
+  document.addEventListener('click', function(e){
+    if(window.__wgLineClickBound) return;
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a) return;
+    if(!/lin\.ee|line\.me/.test(a.href)) return;
+    if(a.getAttribute('data-line-click-lock')==='1') return;
+    a.setAttribute('data-line-click-lock','1');
+    setTimeout(function(){ a.removeAttribute('data-line-click-lock'); }, 800);
+    var cta=a.getAttribute('data-cta')||'';
+    if(!cta){
+      var sec=a.closest('section,header,nav,footer');
+      cta=sec?(sec.id||'link'):'link';
+    }
+    if(window.gtag){
+      gtag('event','line_click',{
+        cta_location:cta,
+        utm_content:getStored('wg_utm_content')||'(none)',
+        visit_id:getStored('wg_visit_id')||'(none)',
+        transport_type:'beacon'
+      });
+    }
+  }, true);
 })();
 </script>
 </body>
